@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://bxwhi57l7t0ln"]
+
+[ext_resource type="Script" uid="uid://bx5ed0vkiwou2" path="res://scenes/game/game.gd" id="1_fq6ga"]
+[ext_resource type="PackedScene" uid="uid://cicsf6mdqvwgo" path="res://scenes/levels/level_1.tscn" id="2_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://cxyfrdcng5aat" path="res://scenes/entity/player/player.tscn" id="4_ig4jx"]
+[ext_resource type="Texture2D" uid="uid://ceycxiaprsex0" path="res://assets/images/health.png" id="6_5i0tg"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i166f"]
+normal = Vector2(1, 0)
+distance = 50.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qkmgm"]
+normal = Vector2(-1, 0)
+distance = -750.0
+
+[node name="Game" type="Node2D" unique_id=1164602126]
+script = ExtResource("1_fq6ga")
+
+[node name="Level" type="Node2D" parent="." unique_id=731634500]
+
+[node name="Level1" parent="Level" unique_id=56193484 instance=ExtResource("2_lfrn8")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=422917014]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=684850525]
+shape = SubResource("WorldBoundaryShape2D_i166f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1827408667]
+shape = SubResource("WorldBoundaryShape2D_qkmgm")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1753273780]
+
+[node name="Player" parent="Entities" unique_id=1257681593 instance=ExtResource("4_ig4jx")]
+position = Vector2(220, 142)
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1118002056]
+
+[node name="Score" type="Label" parent="GUI" unique_id=1421593628]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -21.5
+offset_right = 21.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Score: 0"
+
+[node name="Hearts" type="HBoxContainer" parent="GUI" unique_id=855562987]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="HeartIndicator" type="MarginContainer" parent="GUI/Hearts" unique_id=637921973]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hearts/HeartIndicator" unique_id=773545128]
+layout_mode = 2
+texture = ExtResource("6_5i0tg")
+stretch_mode = 4
+
+[node name="HeartIndicator2" type="MarginContainer" parent="GUI/Hearts" unique_id=1304746841]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hearts/HeartIndicator2" unique_id=1299785086]
+layout_mode = 2
+texture = ExtResource("6_5i0tg")
+stretch_mode = 4
+
+[node name="HeartIndicator3" type="MarginContainer" parent="GUI/Hearts" unique_id=1566460712]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="GUI/Hearts/HeartIndicator3" unique_id=183983652]
+layout_mode = 2
+texture = ExtResource("6_5i0tg")
+stretch_mode = 4
+
+[node name="GameOver" type="CenterContainer" parent="GUI" unique_id=1633250948]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/GameOver" unique_id=522464670]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GUI/GameOver/VBoxContainer" unique_id=1681602131]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 38
+text = "Game Over!"
+
+[node name="TitleScreen" type="Button" parent="GUI/GameOver/VBoxContainer" unique_id=1937069440]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return To Title Screen"
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=1007001943]
+wait_time = 2.0
+autostart = true
+
+[connection signal="change_score" from="Entities/Player" to="." method="_on_player_change_score"]
+[connection signal="hitpoints_changed" from="Entities/Player" to="." method="_on_player_hitpoints_changed"]
+[connection signal="pressed" from="GUI/GameOver/VBoxContainer/TitleScreen" to="." method="_on_title_screen_pressed"]
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

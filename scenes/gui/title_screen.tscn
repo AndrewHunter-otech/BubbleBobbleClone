@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bab47ie83hst1"]
+
+[ext_resource type="PackedScene" uid="uid://cicsf6mdqvwgo" path="res://scenes/levels/level_1.tscn" id="1_bwpea"]
+[ext_resource type="Script" uid="uid://cr8dor8fhq1n6" path="res://scenes/gui/title_screen.gd" id="1_msh13"]
+[ext_resource type="Texture2D" uid="uid://dpvnhc3jebcdg" path="res://assets/images/title.png" id="2_xcgv5"]
+[ext_resource type="PackedScene" uid="uid://s6nuqhqc4rey" path="res://scenes/entity/fruit/fruit.tscn" id="3_xcgv5"]
+[ext_resource type="PackedScene" uid="uid://doxeuay7g3xff" path="res://scenes/entity/enemy/enemy.tscn" id="4_rprdc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rprdc"]
+normal = Vector2(1, 0)
+distance = 50.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_msh13"]
+normal = Vector2(-1, 0)
+distance = -750.0
+
+[node name="TitleScreen" type="Node2D" unique_id=1788855377]
+script = ExtResource("1_msh13")
+
+[node name="Level1" parent="." unique_id=56193484 instance=ExtResource("1_bwpea")]
+
+[node name="Fruit" parent="." unique_id=613714803 instance=ExtResource("3_xcgv5")]
+position = Vector2(107, 365)
+
+[node name="Fruit2" parent="." unique_id=1161976712 instance=ExtResource("3_xcgv5")]
+position = Vector2(580, 208)
+
+[node name="Fruit3" parent="." unique_id=2121586213 instance=ExtResource("3_xcgv5")]
+position = Vector2(160, 42)
+
+[node name="Enemy" parent="." unique_id=1732897296 instance=ExtResource("4_rprdc")]
+position = Vector2(364, -21)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=680131203]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1115669719]
+shape = SubResource("WorldBoundaryShape2D_rprdc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=155884755]
+shape = SubResource("WorldBoundaryShape2D_msh13")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=426709451]
+texture = ExtResource("2_xcgv5")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=775106638]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=585108989]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -14.5
+offset_right = 20.5
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="CanvasLayer" unique_id=1985494817]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = 17.0
+offset_right = 66.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Play
+"
+
+[connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]

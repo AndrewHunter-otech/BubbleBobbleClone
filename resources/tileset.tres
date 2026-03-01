@@ -1,0 +1,24 @@
+[gd_resource type="TileSet" format=3 uid="uid://csgy5k0wkkd6q"]
+
+[ext_resource type="Texture2D" uid="uid://b1csu7jcr13cx" path="res://assets/images/tilemap.png" id="1_qp2yk"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hnne4"]
+texture = ExtResource("1_qp2yk")
+texture_region_size = Vector2i(25, 25)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.5, -12.5, 12.5, -12.5, 12.5, 12.5, -12.5, 12.5)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.5, -12.5, 12.5, -12.5, 12.5, 12.5, -12.5, 12.5)
+0:1/0/physics_layer_0/polygon_0/one_way = true
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.5, -12.5, 12.5, -12.5, 12.5, 12.5, -12.5, 12.5)
+2:0/0/physics_layer_0/polygon_0/one_way = true
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.5, -12.5, 12.5, -12.5, 12.5, 12.5, -12.5, 12.5)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+
+[resource]
+tile_size = Vector2i(25, 25)
+physics_layer_0/collision_layer = 1
+sources/4 = SubResource("TileSetAtlasSource_hnne4")

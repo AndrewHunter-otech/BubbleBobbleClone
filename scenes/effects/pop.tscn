@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://chspwxkjy3rlv"]
+
+[ext_resource type="Texture2D" uid="uid://cwoot61v0la0m" path="res://assets/images/pop10.png" id="1_lrmu3"]
+[ext_resource type="Texture2D" uid="uid://bujue2c6tr17" path="res://assets/images/pop11.png" id="2_etovb"]
+[ext_resource type="Texture2D" uid="uid://cenkklbjulcvh" path="res://assets/images/pop12.png" id="3_f8ef3"]
+[ext_resource type="Texture2D" uid="uid://bs5pcwj38hoa5" path="res://assets/images/pop13.png" id="4_sqx8s"]
+[ext_resource type="Texture2D" uid="uid://bsy2cjwml555v" path="res://assets/images/pop14.png" id="5_gjc5q"]
+[ext_resource type="Script" uid="uid://dtmfkbl13kh5k" path="res://scenes/effects/effect.gd" id="6_etovb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eobc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lrmu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_etovb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f8ef3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sqx8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gjc5q")
+}],
+"loop": false,
+"name": &"default",
+"speed": 13.0
+}]
+
+[node name="Pop" type="AnimatedSprite2D" unique_id=458545822]
+sprite_frames = SubResource("SpriteFrames_eobc4")
+frame = 4
+frame_progress = 1.0
+script = ExtResource("6_etovb")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
